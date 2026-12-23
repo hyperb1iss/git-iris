@@ -1,5 +1,4 @@
-use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::sync::Arc;
 
 use opaline::{self as core, OpalineError, OpalineStyle, Theme};
@@ -157,89 +156,10 @@ pub fn load_theme(path: &Path) -> Result<(), OpalineError> {
 ///
 /// Returns an error when no theme with the given name can be found or loaded.
 pub fn load_theme_by_name(name: &str) -> Result<(), OpalineError> {
-    if let Some(mut theme) = load_from_theme_dirs(name, core::app_theme_dirs(APP_NAME))? {
-        derive_iris_theme(&mut theme);
-        core::set_theme(theme);
-        return Ok(());
-    }
-
-    if let Some(mut theme) = core::load_by_name(name) {
-        derive_iris_theme(&mut theme);
-        core::set_theme(theme);
-        return Ok(());
-    }
-
-    Err(OpalineError::ThemeNotFound {
-        name: name.to_string(),
-    })
+    core::load_theme_by_name_for_app_with(name, APP_NAME, derive_iris_theme)
 }
 
 #[must_use]
 pub fn list_available_themes() -> Vec<ThemeInfo> {
-    let mut themes = Vec::new();
-
-    for theme in core::list_available_themes() {
-        push_or_replace_theme(&mut themes, theme);
-    }
-
-    for dir in core::app_theme_dirs(APP_NAME) {
-        scan_theme_dir(&mut themes, dir);
-    }
-
-    themes
-}
-
-fn push_or_replace_theme(themes: &mut Vec<ThemeInfo>, info: ThemeInfo) {
-    if let Some(existing) = themes.iter_mut().find(|theme| theme.name == info.name) {
-        *existing = info;
-    } else {
-        themes.push(info);
-    }
-}
-
-fn scan_theme_dir(themes: &mut Vec<ThemeInfo>, dir: PathBuf) {
-    let Ok(entries) = fs::read_dir(dir) else {
-        return;
-    };
-
-    for entry in entries.flatten() {
-        let path = entry.path();
-        if path.extension().is_some_and(|ext| ext == "toml")
-            && let Some(info) = theme_info_from_path(&path)
-        {
-            push_or_replace_theme(themes, info);
-        }
-    }
-}
-
-fn theme_info_from_path(path: &Path) -> Option<ThemeInfo> {
-    let theme = core::load_from_file(path).ok()?;
-    let name = path.file_stem()?.to_string_lossy().into_owned();
-
-    Some(ThemeInfo {
-        name,
-        display_name: theme.meta.name.clone(),
-        variant: theme.meta.variant,
-        author: theme.meta.author.clone().unwrap_or_default(),
-        description: theme.meta.description.clone().unwrap_or_default(),
-        builtin: false,
-        path: Some(path.to_path_buf()),
-    })
-}
-
-fn load_from_theme_dirs<I, P>(name: &str, dirs: I) -> Result<Option<Theme>, OpalineError>
-where
-    I: IntoIterator<Item = P>,
-    P: Into<PathBuf>,
-{
-    let mut matched_path = None;
-
-    for dir in dirs.into_iter().map(Into::into) {
-        let path = dir.join(format!("{name}.toml"));
-        if path.exists() {
-            matched_path = Some(path);
-        }
-    }
-
-    matched_path.map_or(Ok(None), |path| core::load_from_file(&path).map(Some))
+    core::list_available_themes_for_app(APP_NAME)
 }
