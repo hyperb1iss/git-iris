@@ -101,7 +101,7 @@ Tokens map palette colors to semantic meanings:
 - Token-to-token references: `"accent.primary"` → resolves through another token (cycles are detected and reported)
 - Direct hex colors: `"#ff00ff"` → inline color definition
 
-You only have to define the tokens you care about. opaline performs no required-token validation: any token a UI element asks for that isn't defined falls back silently to `OpalineColor::FALLBACK` (a neutral gray). Missing styles return `OpalineStyle::default()`. See the [Token Reference](./tokens.md) for the full 26-token contract and the optional git-iris extras.
+You only have to define the tokens you care about. opaline performs no required-token validation: any token a UI element asks for that isn't defined falls back silently to `OpalineColor::FALLBACK` (a neutral gray). Missing styles return `OpalineStyle::default()`. See the [Token Reference](./tokens.md) for the full 28-token contract and the optional git-iris extras.
 
 ### 5. Add Your Theme
 
@@ -125,7 +125,7 @@ Leaving `theme = ""` keeps the default (`silkcircuit-neon`). You can override th
 
 ## Complete Theme Template
 
-Here's a complete theme template that covers opaline's 26-token contract and the optional git-iris overrides. You can omit any token — missing tokens fall back to gray, but covering the full set produces a polished UI everywhere.
+Here's a complete theme template that covers opaline's 28-token contract and the optional git-iris overrides. You can omit any token — missing tokens fall back to gray, but covering the full set produces a polished UI everywhere.
 
 ```toml
 [meta]
@@ -158,7 +158,7 @@ text_secondary = "#cbd5e1"
 text_muted = "#94a3b8"
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# Tokens — opaline's 26-token contract
+# Tokens — opaline's 28-token contract
 # ═══════════════════════════════════════════════════════════════════════════════
 
 [tokens]
@@ -174,6 +174,8 @@ text_muted = "#94a3b8"
 "bg.code" = "bg_code"
 "bg.highlight" = "bg_highlight"
 "bg.selection" = "bg_highlight"
+"bg.elevated" = "bg_highlight"
+"bg.active" = "bg_highlight"
 
 # Accent colors
 "accent.primary" = "purple"

@@ -27,7 +27,7 @@ Studio uses the **SilkCircuit Neon** color palette for a consistent, cyberpunk a
 - **Success Green** `#50fa7b` — Success states, additions
 - **Error Red** `#ff6363` — Errors, deletions
 
-Background is dark (`#121218`) with code panels in `#1e1e28`.
+Background is dark violet (`#12101a`) with code panels in `#07060d`.
 
 ## Global Keybindings
 

@@ -23,11 +23,11 @@ The flagship SilkCircuit theme—bold, energetic, and unmistakably electric.
 
 | Surface   | Hex       | RGB            | Usage             |
 | --------- | --------- | -------------- | ----------------- |
-| Base      | `#121218` | `(18, 18, 24)` | Main background   |
-| Panel     | `#181820` | `(24, 24, 32)` | Individual panels |
-| Code      | `#1e1e28` | `(30, 30, 40)` | Code blocks       |
-| Highlight | `#37324b` | `(55, 50, 75)` | Cursor line       |
-| Active    | `#3c2d55` | `(60, 45, 85)` | Active selection  |
+| Base      | `#12101a` | `(18, 16, 26)` | Main background   |
+| Panel     | `#0a0812` | `(10, 8, 18)` | Individual panels |
+| Code      | `#07060d` | `(7, 6, 13)` | Code blocks       |
+| Highlight | `#1d1a2d` | `(29, 26, 45)` | Cursor line       |
+| Active    | `#39305c` | `(57, 48, 92)` | Active selection  |
 
 ### Gradients
 
@@ -65,10 +65,10 @@ A gentler variant with softer pastels and warmer backgrounds—perfect for exten
 | Surface   | Hex       | RGB            | Usage             |
 | --------- | --------- | -------------- | ----------------- |
 | Base      | `#1a1626` | `(26, 22, 38)` | Main background   |
-| Panel     | `#201c2a` | `(32, 28, 42)` | Individual panels |
-| Code      | `#2a2636` | `(42, 38, 54)` | Code blocks       |
-| Highlight | `#44475a` | `(68, 71, 90)` | Cursor line       |
-| Active    | `#4a3d5f` | `(74, 61, 95)` | Active selection  |
+| Panel     | `#141220` | `(20, 18, 32)` | Individual panels |
+| Code      | `#0e0d16` | `(14, 13, 22)` | Code blocks       |
+| Highlight | `#252036` | `(37, 32, 54)` | Cursor line       |
+| Active    | `#403660` | `(64, 54, 96)` | Active selection  |
 
 ### Character
 
@@ -94,22 +94,22 @@ For those who want their terminal to look like a cyberpunk nightclub—pure neon
 
 | Color        | Hex       | RGB             | Usage                  |
 | ------------ | --------- | --------------- | ---------------------- |
-| Pure Magenta | `#ff00ff` | `(255, 0, 255)` | Keywords, active modes |
+| Neon Purple  | `#d633ff` | `(214, 51, 255)` | Keywords, active modes |
 | Pure Cyan    | `#00ffff` | `(0, 255, 255)` | Paths, function names  |
-| Hot Pink     | `#ff0099` | `(255, 0, 153)` | Hashes, numbers        |
+| Neon Pink    | `#ff66ff` | `(255, 102, 255)` | Hashes, numbers        |
 | Pure Yellow  | `#ffff00` | `(255, 255, 0)` | Warnings, timestamps   |
 | Pure Green   | `#00ff00` | `(0, 255, 0)`   | Staged files           |
-| Hot Red      | `#ff0066` | `(255, 0, 102)` | Errors, deleted files  |
+| Hot Red      | `#ff2244` | `(255, 34, 68)` | Errors, deleted files  |
 
 ### Backgrounds
 
 | Surface   | Hex       | RGB            | Usage             |
 | --------- | --------- | -------------- | ----------------- |
 | Base      | `#0a0816` | `(10, 8, 22)`  | Main background   |
-| Panel     | `#0e0c18` | `(14, 12, 24)` | Individual panels |
-| Code      | `#12101c` | `(18, 16, 28)` | Code blocks       |
-| Highlight | `#1a0033` | `(26, 0, 51)`  | Cursor line       |
-| Active    | `#2a0055` | `(42, 0, 85)`  | Active selection  |
+| Panel     | `#000000` | `(0, 0, 0)` | Individual panels |
+| Code      | `#000000` | `(0, 0, 0)` | Code blocks       |
+| Highlight | `#20003d` | `(32, 0, 61)`  | Cursor line       |
+| Active    | `#49008f` | `(73, 0, 143)`  | Active selection  |
 
 ### Character
 
@@ -138,7 +138,7 @@ A balanced middle ground between Neon and Glow—intense colors with slightly de
 | --------------- | --------- | ---------------- | ---------------------- |
 | Vibrant Magenta | `#ff00ff` | `(255, 0, 255)`  | Keywords, active modes |
 | Vibrant Teal    | `#00ffcc` | `(0, 255, 204)`  | Paths, function names  |
-| Hot Pink        | `#ff00cc` | `(255, 0, 204)`  | Hashes, numbers        |
+| Rose            | `#ff5fa8` | `(255, 95, 168)`  | Hashes, numbers        |
 | Gold            | `#ffcc00` | `(255, 204, 0)`  | Warnings, timestamps   |
 | Vibrant Green   | `#00ff66` | `(0, 255, 102)`  | Staged files           |
 | Vibrant Red     | `#ff3366` | `(255, 51, 102)` | Errors, deleted files  |
@@ -148,17 +148,17 @@ A balanced middle ground between Neon and Glow—intense colors with slightly de
 | Surface   | Hex       | RGB            | Usage             |
 | --------- | --------- | -------------- | ----------------- |
 | Base      | `#0f0c1a` | `(15, 12, 26)` | Main background   |
-| Panel     | `#140f22` | `(20, 15, 34)` | Individual panels |
-| Code      | `#1a142a` | `(26, 20, 42)` | Code blocks       |
-| Highlight | `#3a2e5a` | `(58, 46, 90)` | Cursor line       |
-| Active    | `#35284a` | `(53, 40, 74)` | Active selection  |
+| Panel     | `#08060f` | `(8, 6, 15)` | Individual panels |
+| Code      | `#06040b` | `(6, 4, 11)` | Code blocks       |
+| Highlight | `#1a142d` | `(26, 20, 45)` | Cursor line       |
+| Active    | `#3b2d6a` | `(59, 45, 106)` | Active selection  |
 
 ### Character
 
 - Deep purple-black backgrounds
 - High saturation without reaching pure neon
 - Rich, luxurious feel
-- Focused borders use purple instead of cyan
+- Focused borders use pure cyan
 
 ### Theme Identifier
 
@@ -179,10 +179,10 @@ The only light theme variant—elegant purple tones on soft lavender backgrounds
 | Color        | Hex       | RGB              | Usage                  |
 | ------------ | --------- | ---------------- | ---------------------- |
 | Deep Purple  | `#7e2bd5` | `(126, 43, 213)` | Keywords, active modes |
-| Dark Teal    | `#007f8e` | `(0, 127, 142)`  | Paths, function names  |
+| Dark Teal    | `#006e72` | `(0, 110, 114)`  | Paths, function names  |
 | Dark Magenta | `#b40077` | `(180, 0, 119)`  | Hashes, numbers        |
-| Amber        | `#a88600` | `(168, 134, 0)`  | Warnings, timestamps   |
-| Forest Green | `#1f8752` | `(31, 135, 82)`  | Staged files           |
+| Amber        | `#796100` | `(121, 97, 0)`  | Warnings, timestamps   |
+| Forest Green | `#1d6e46` | `(29, 110, 70)`  | Staged files           |
 | Dark Red     | `#c1272d` | `(193, 39, 45)`  | Errors, deleted files  |
 
 ### Backgrounds
@@ -190,10 +190,10 @@ The only light theme variant—elegant purple tones on soft lavender backgrounds
 | Surface   | Hex       | RGB               | Usage             |
 | --------- | --------- | ----------------- | ----------------- |
 | Base      | `#faf8ff` | `(250, 248, 255)` | Main background   |
-| Panel     | `#f1ecff` | `(241, 236, 255)` | Individual panels |
-| Code      | `#efeaff` | `(239, 234, 255)` | Code blocks       |
-| Highlight | `#e1daf7` | `(225, 218, 247)` | Cursor line       |
-| Active    | `#d0c8eb` | `(208, 200, 235)` | Active selection  |
+| Panel     | `#f4f0ff` | `(244, 240, 255)` | Individual panels |
+| Code      | `#ede9f7` | `(237, 233, 247)` | Code blocks       |
+| Highlight | `#ded3f8` | `(222, 211, 248)` | Cursor line       |
+| Active    | `#cfc2ee` | `(207, 194, 238)` | Active selection  |
 
 ### Character
 
@@ -214,7 +214,7 @@ git-iris studio --theme silkcircuit-dawn
 
 | Theme   | Variant | Saturation | Contrast | Backgrounds    | Best For             |
 | ------- | ------- | ---------- | -------- | -------------- | -------------------- |
-| Neon    | Dark    | High       | High     | Cool gray      | Default experience   |
+| Neon    | Dark    | High       | High     | Dark violet     | Default experience   |
 | Soft    | Dark    | Medium     | Medium   | Warm purple    | Extended sessions    |
 | Glow    | Dark    | Maximum    | Extreme  | Pure black     | Cyberpunk aesthetic  |
 | Vibrant | Dark    | Very High  | High     | Deep purple    | Rich, luxurious feel |
@@ -222,7 +222,7 @@ git-iris studio --theme silkcircuit-dawn
 
 ## Beyond SilkCircuit
 
-The opaline engine bundles 34 community-favorite themes alongside the SilkCircuit family. They share the same 26-token contract, so they all light up Studio without any extra configuration. Pick whichever matches your terminal mood:
+The opaline engine bundles 34 community-favorite themes alongside the SilkCircuit family. They share the same 28-token contract, so they all light up Studio without any extra configuration. Pick whichever matches your terminal mood:
 
 | Family              | Variants                                                                        |
 | ------------------- | ------------------------------------------------------------------------------- |

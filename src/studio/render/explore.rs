@@ -4,9 +4,7 @@ use ratatui::Frame;
 use ratatui::layout::Rect;
 use ratatui::style::{Color, Modifier, Style};
 use ratatui::text::{Line, Span};
-use ratatui::widgets::{
-    Block, Borders, Paragraph, Scrollbar, ScrollbarOrientation, ScrollbarState, Wrap,
-};
+use ratatui::widgets::{Paragraph, Scrollbar, ScrollbarOrientation, ScrollbarState, Wrap};
 
 use crate::studio::components::{render_code_view, render_file_tree};
 use crate::studio::state::{PanelId, StudioState};
@@ -88,14 +86,7 @@ fn render_file_log_panel(frame: &mut Frame, area: Rect, state: &mut StudioState,
         }
     };
 
-    let block = Block::default()
-        .title(title)
-        .borders(Borders::ALL)
-        .border_style(if is_focused {
-            theme::focused_border()
-        } else {
-            theme::unfocused_border()
-        });
+    let block = theme::panel(title, is_focused);
     let inner = block.inner(area);
     frame.render_widget(block, area);
 
@@ -241,7 +232,7 @@ fn render_file_log_panel(frame: &mut Frame, area: Rect, state: &mut StudioState,
         let sep = sep_char.repeat(panel_width.saturating_sub(2));
         lines.push(Line::from(Span::styled(
             format!(" {sep}"),
-            Style::default().fg(theme::bg_highlight_color()),
+            theme::unfocused_border(),
         )));
     }
 
@@ -267,14 +258,7 @@ fn render_file_log_panel(frame: &mut Frame, area: Rect, state: &mut StudioState,
 
 /// Render blame loading state
 fn render_blame_loading(frame: &mut Frame, area: Rect, is_focused: bool) {
-    let block = Block::default()
-        .title(" Analyzing... ")
-        .borders(Borders::ALL)
-        .border_style(if is_focused {
-            theme::focused_border()
-        } else {
-            theme::unfocused_border()
-        });
+    let block = theme::panel(" Analyzing... ", is_focused);
     let inner = block.inner(area);
     frame.render_widget(block, area);
 
@@ -299,14 +283,7 @@ fn render_semantic_blame_panel(
     blame: &crate::studio::events::SemanticBlameResult,
     is_focused: bool,
 ) {
-    let block = Block::default()
-        .title(" Why This Code? ")
-        .borders(Borders::ALL)
-        .border_style(if is_focused {
-            theme::focused_border()
-        } else {
-            theme::unfocused_border()
-        });
+    let block = theme::panel(" Why This Code? ", is_focused);
     let inner = block.inner(area);
     frame.render_widget(block, area);
 

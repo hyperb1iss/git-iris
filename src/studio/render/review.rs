@@ -3,7 +3,7 @@
 use ratatui::Frame;
 use ratatui::layout::Rect;
 use ratatui::text::Line;
-use ratatui::widgets::{Block, Borders, Paragraph};
+use ratatui::widgets::Paragraph;
 
 use crate::studio::components::{render_diff_view, render_file_tree};
 use crate::studio::state::{PanelId, StudioState};
@@ -67,14 +67,7 @@ pub fn render_review_panel(
             );
 
             // Render review output (center panel - main content)
-            let block = Block::default()
-                .title(title)
-                .borders(Borders::ALL)
-                .border_style(if is_focused {
-                    theme::focused_border()
-                } else {
-                    theme::unfocused_border()
-                });
+            let block = theme::panel(title, is_focused);
             let inner = block.inner(area);
             frame.render_widget(block, area);
 

@@ -52,21 +52,21 @@ git-iris gen --theme silkcircuit-dawn --print
 | Token            | Purpose            | Default (Neon) |
 | ---------------- | ------------------ | -------------- |
 | `text.primary`   | Primary text       | `#f8f8f2`      |
-| `text.secondary` | Secondary text     | `#bcbcca`      |
-| `text.muted`     | De-emphasized text | `#82879f`      |
-| `text.dim`       | Very subtle text   | `#6e7daf`      |
+| `text.secondary` | Secondary text     | `#e9d5ff`      |
+| `text.muted`     | De-emphasized text | `#9580ff`      |
+| `text.dim`       | Very subtle text   | `#768d8d`      |
 
 ### Background Tokens
 
 | Token          | Purpose               | Default (Neon) |
 | -------------- | --------------------- | -------------- |
-| `bg.base`      | Main background       | `#121218`      |
-| `bg.panel`     | Panel background      | `#181820`      |
-| `bg.code`      | Code block background | `#1e1e28`      |
-| `bg.highlight` | Highlighted areas     | `#37324b`      |
-| `bg.elevated`  | Raised surfaces       | `#37324b`      |
-| `bg.active`    | Active/focused state  | `#3c2d55`      |
-| `bg.selection` | Selected items        | `#3c3c50`      |
+| `bg.base`      | Main background       | `#12101a`      |
+| `bg.panel`     | Panel background      | `#0a0812`      |
+| `bg.code`      | Code block background | `#07060d`      |
+| `bg.highlight` | Highlighted areas     | `#1d1a2d`      |
+| `bg.elevated`  | Raised surfaces       | `#221e32`      |
+| `bg.active`    | Active/focused state  | `#39305c`      |
+| `bg.selection` | Selected items        | `#44475a`      |
 
 ### Accent Tokens
 
@@ -75,7 +75,7 @@ git-iris gen --theme silkcircuit-dawn --print
 | `accent.primary`   | Primary brand color   | `#e135ff` (Electric Purple) |
 | `accent.secondary` | Secondary brand color | `#80ffea` (Neon Cyan)       |
 | `accent.tertiary`  | Tertiary brand color  | `#ff6ac1` (Coral)           |
-| `accent.deep`      | Deep accent           | `#bd93f9` (Purple 400)      |
+| `accent.deep`      | Deep accent           | `#9580ff` (Muted Purple)      |
 
 ### Semantic Tokens
 
@@ -92,7 +92,7 @@ git-iris gen --theme silkcircuit-dawn --print
 | --------------- | --------------- | ------------------ |
 | `git.staged`    | Staged files    | `#50fa7b` (Green)  |
 | `git.modified`  | Modified files  | `#f1fa8c` (Yellow) |
-| `git.untracked` | Untracked files | `#6e7daf` (Gray)   |
+| `git.untracked` | Untracked files | `#9580ff` (Muted Purple)   |
 | `git.deleted`   | Deleted files   | `#ff6363` (Red)    |
 
 ### Diff Tokens
@@ -102,14 +102,14 @@ git-iris gen --theme silkcircuit-dawn --print
 | `diff.added`   | Added lines   | `#50fa7b` (Green) |
 | `diff.removed` | Removed lines | `#ff6363` (Red)   |
 | `diff.hunk`    | Hunk headers  | `#80ffea` (Cyan)  |
-| `diff.context` | Context lines | `#6e7daf` (Gray)  |
+| `diff.context` | Context lines | `#768d8d` (Gray)  |
 
 ### Border Tokens
 
 | Token              | Purpose                | Default (Neon)   |
 | ------------------ | ---------------------- | ---------------- |
-| `border.focused`   | Focused panel border   | `#80ffea` (Cyan) |
-| `border.unfocused` | Unfocused panel border | `#82879f` (Gray) |
+| `border.focused`   | Focused panel border   | `#5fffff` (Cyan) |
+| `border.unfocused` | Unfocused panel border | `#39305c` (Violet) |
 
 ### Code Highlighting Tokens
 
@@ -121,16 +121,16 @@ git-iris gen --theme silkcircuit-dawn --print
 | `code.function`    | Function names  | `#80ffea` (Cyan)   |
 | `code.string`      | String literals | `#ff99ff` (Pink)   |
 | `code.number`      | Numbers         | `#ff6ac1` (Coral)  |
-| `code.comment`     | Comments        | `#6e7daf` (Gray)   |
+| `code.comment`     | Comments        | `#9580ff` (Muted Purple)   |
 | `code.type`        | Type names      | `#f1fa8c` (Yellow) |
-| `code.line_number` | Line numbers    | `#6e7daf` (Gray)   |
+| `code.line_number` | Line numbers    | `#768d8d` (Gray)   |
 
 ### Mode Tokens
 
 | Token           | Purpose            | Default (Neon)     |
 | --------------- | ------------------ | ------------------ |
 | `mode.active`   | Active mode tab    | `#e135ff` (Purple) |
-| `mode.inactive` | Inactive mode tabs | `#6e7daf` (Gray)   |
+| `mode.inactive` | Inactive mode tabs | `#9580ff` (Muted Purple)   |
 | `mode.hover`    | Hovered mode tab   | `#80ffea` (Cyan)   |
 
 ## Style Tokens
@@ -197,7 +197,7 @@ Gradients interpolate between colors. Access with `gradient(name, t)` where `t` 
 | `error`            | `#ff6363` | `255, 99, 99`   |
 | `warning`          | `#f1fa8c` | `241, 250, 140` |
 | `text.primary`     | `#f8f8f2` | `248, 248, 242` |
-| `bg.base`          | `#121218` | `18, 18, 24`    |
+| `bg.base`          | `#12101a` | `18, 16, 26`    |
 
 ### SilkCircuit Soft
 

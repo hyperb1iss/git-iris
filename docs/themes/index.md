@@ -29,7 +29,7 @@ The original SilkCircuit Neon theme defines six core brand colors:
 
 ## Theme Catalog
 
-Git-Iris exposes **39 builtin themes** that ship inside opaline 0.4 — the five SilkCircuit variants plus a curated set of community classics (Dracula, Nord, Tokyo Night, Catppuccin, Gruvbox, Ayu, Rose Pine, Kanagawa, Everforest, Flexoki, GitHub, Monokai Pro, One Dark, One Light, Palenight, Solarized, Night Owl, Light Owl).
+Git-Iris exposes **39 builtin themes** that ship inside opaline 0.5 — the five SilkCircuit variants plus a curated set of community classics (Dracula, Nord, Tokyo Night, Catppuccin, Gruvbox, Ayu, Rose Pine, Kanagawa, Everforest, Flexoki, GitHub, Monokai Pro, One Dark, One Light, Palenight, Solarized, Night Owl, Light Owl).
 
 The five SilkCircuit variants:
 
@@ -143,10 +143,10 @@ The result is a unique visual identity that stands out in the crowded landscape 
 
 ## Technical Implementation
 
-The theme system is built on the [opaline](https://crates.io/crates/opaline) crate (v0.4):
+The theme system is built on the [opaline](https://crates.io/crates/opaline) crate (v0.5):
 
 - **TOML configuration** — Simple, human-readable format
-- **26 named semantic tokens** — opaline's standard contract for text, backgrounds, accents, status colors, borders, and code syntax
+- **28 named semantic tokens** — opaline's standard contract for text, backgrounds, accents, status colors, borders, and code syntax
 - **Color interpolation** — Smooth multi-stop gradients
 - **Runtime switching** — Change themes without restarting
 - **Graceful fallbacks** — Missing tokens resolve to `OpalineColor::FALLBACK` (a neutral gray); missing styles return `OpalineStyle::default()`. There is no separate "validation" step

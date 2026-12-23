@@ -330,10 +330,10 @@ Git-Iris follows the **SilkCircuit Neon** color palette for a cohesive, electric
 
 | Surface   | Hex       | Usage             |
 | --------- | --------- | ----------------- |
-| Base      | `#121218` | Main background   |
-| Panel     | `#181820` | Individual panels |
-| Highlight | `#2d283c` | Selections        |
-| Code      | `#1e1e28` | Code blocks       |
+| Base      | `#12101a` | Main background   |
+| Panel     | `#0a0812` | Individual panels |
+| Highlight | `#1d1a2d` | Selections        |
+| Code      | `#07060d` | Code blocks       |
 
 ### Implementation
 
