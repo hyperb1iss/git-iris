@@ -1,6 +1,6 @@
 # Semantic Token Reference
 
-Complete reference of the semantic tokens git-iris reads from the active theme. The 26 tokens listed under "opaline's 26-token contract" are what every well-rounded theme defines; git-iris also registers a handful of additional tokens at runtime (`git.*`, `diff.*`, `mode.*`, `code.hash`, `code.path`) with sensible defaults derived from the contract tokens — those are optional overrides, not required inputs.
+Complete reference of the semantic tokens git-iris reads from the active theme. The 28 tokens listed under "opaline's 28-token contract" are what every well-rounded theme defines; git-iris also registers a handful of additional tokens at runtime (`git.*`, `diff.*`, `mode.*`, `code.hash`, `code.path`) with sensible defaults derived from the contract tokens — those are optional overrides, not required inputs.
 
 opaline performs no required-token validation. A token that isn't defined silently resolves to `OpalineColor::FALLBACK` (a neutral gray, `#808080`). Themes never fail to load over missing tokens — they only fail on malformed TOML, bad hex colors, unresolved or circular references, or empty gradients.
 
@@ -32,9 +32,9 @@ Controls text rendering throughout the UI.
 ```toml
 [tokens]
 "text.primary" = "#f8f8f2"
-"text.secondary" = "#bcbcca"
-"text.muted" = "#82879f"
-"text.dim" = "#6e7daf"
+"text.secondary" = "#e9d5ff"
+"text.muted" = "#9580ff"
+"text.dim" = "#768d8d"
 ```
 
 **Visual hierarchy:**
@@ -57,30 +57,30 @@ Defines background layers and elevation.
 | `bg.code`      | ✓        | Code block backgrounds      | Diff view, file contents   |
 | `bg.highlight` | ✓        | Highlighted/hovered items   | Cursor line, row hover     |
 | `bg.selection` | ✓        | Selection background        | Active selection, focused row |
-| `bg.elevated`  | extra    | Elevated surfaces (modals, tooltips) | Used by SilkCircuit builtins |
-| `bg.active`    | extra    | Active/selected state       | Used by SilkCircuit builtins |
+| `bg.elevated`  | ✓        | Elevated surfaces | Modals, tooltips |
+| `bg.active`    | ✓        | Active/selected state       | Active selection |
 
-The five tokens marked **✓** are part of opaline's standard 26-token contract. `bg.elevated` and `bg.active` are extras the SilkCircuit builtins define — they're not part of the standard contract, so other themes may omit them and Studio still renders correctly.
+All seven are part of opaline's standard 28-token contract, so every builtin theme defines them. In most dark themes `bg.panel` and `bg.code` are darker than `bg.base`, and the rest are lighter.
 
 **Example:**
 
 ```toml
 [tokens]
-"bg.base" = "#121218"        # Darkest
-"bg.panel" = "#181820"       # Slightly lighter
-"bg.code" = "#1e1e28"        # Code context
-"bg.highlight" = "#37324b"   # Hover state
-"bg.selection" = "#3c3c50"   # Selection
-# SilkCircuit-specific extras
-"bg.elevated" = "#37324b"    # Floating elements
-"bg.active" = "#3c2d55"      # Active selection
+"bg.base" = "#12101a"        # The canvas
+"bg.panel" = "#0a0812"       # Slightly darker
+"bg.code" = "#07060d"        # Code context
+"bg.highlight" = "#1d1a2d"   # Hover state
+"bg.selection" = "#44475a"   # Selection
+"bg.elevated" = "#221e32"    # Floating elements
+"bg.active" = "#39305c"      # Active selection
 ```
 
 **Elevation model:**
 
 ```
-Base      Panel     Code      Highlight Elevated  Active    Selection
-████░░    █████░    ██████    ███████░  ███████░  ████████  █████████
+Code      Panel     Base      Highlight Elevated  Active    Selection
+█░░░░░░   ██░░░░░   ███░░░░   ████░░░   █████░░   ██████░   ███████
+darkest                                                     lightest
 ```
 
 ## Accent Colors
@@ -101,7 +101,7 @@ Brand colors for emphasis and interaction.
 "accent.primary" = "#e135ff"     # Electric Purple
 "accent.secondary" = "#80ffea"   # Neon Cyan
 "accent.tertiary" = "#ff6ac1"    # Coral
-"accent.deep" = "#bd93f9"        # Deep Purple
+"accent.deep" = "#9580ff"        # Deep Purple
 ```
 
 ## Semantic Status Colors
@@ -142,7 +142,7 @@ Git file state indicators. These are git-iris extras with derived defaults — d
 [tokens]
 "git.staged" = "#50fa7b"     # Green (ready)
 "git.modified" = "#f1fa8c"   # Yellow (changed)
-"git.untracked" = "#6e7daf"  # Gray (new)
+"git.untracked" = "#9580ff"  # Muted purple (new)
 "git.deleted" = "#ff6363"    # Red (removed)
 ```
 
@@ -174,7 +174,7 @@ Unified diff view syntax highlighting. Like the git status tokens, these are git
 "diff.added" = "#50fa7b"     # Green
 "diff.removed" = "#ff6363"   # Red
 "diff.hunk" = "#80ffea"      # Cyan
-"diff.context" = "#6e7daf"   # Gray
+"diff.context" = "#768d8d"   # Gray
 ```
 
 **Diff rendering:**
@@ -201,8 +201,8 @@ Interface components and interactions.
 
 ```toml
 [tokens]
-"border.focused" = "#80ffea"    # Bright cyan (attention)
-"border.unfocused" = "#82879f"  # Gray (subtle)
+"border.focused" = "#5fffff"    # Bright cyan (attention)
+"border.unfocused" = "#39305c"  # Violet (subtle)
 ```
 
 **Border states:**
@@ -241,9 +241,9 @@ Syntax highlighting tokens for source code. The seven `code.keyword` / `code.fun
 "code.function" = "#80ffea"  # Cyan
 "code.string" = "#ff99ff"    # Pink
 "code.number" = "#ff6ac1"    # Coral
-"code.comment" = "#6e7daf"   # Gray
+"code.comment" = "#9580ff"   # Muted purple
 "code.type" = "#f1fa8c"      # Yellow
-"code.line_number" = "#6e7daf" # Gray
+"code.line_number" = "#768d8d" # Gray
 ```
 
 **Syntax highlighting:**
@@ -280,7 +280,7 @@ Navigation tab states. These are git-iris extras with derived defaults.
 ```toml
 [tokens]
 "mode.active" = "#e135ff"    # Purple (bold)
-"mode.inactive" = "#6e7daf"  # Gray (dim)
+"mode.inactive" = "#9580ff"  # Muted purple (dim)
 "mode.hover" = "#80ffea"     # Cyan (highlight)
 ```
 
@@ -339,9 +339,9 @@ That's the entire error surface. If your theme parses cleanly, it loads — gaps
 
 ## Complete Token Checklist
 
-opaline's **26-token contract** is what every well-rounded theme should cover. Git-iris layers **9 optional overrides** on top with sensible defaults derived from the contract.
+opaline's **28-token contract** is what every well-rounded theme should cover. Git-iris layers **9 optional overrides** on top with sensible defaults derived from the contract.
 
-### opaline contract (26 tokens)
+### opaline contract (28 tokens)
 
 **Text hierarchy (4)**
 
@@ -350,13 +350,15 @@ opaline's **26-token contract** is what every well-rounded theme should cover. G
 - [ ] `text.muted`
 - [ ] `text.dim`
 
-**Backgrounds (5)**
+**Backgrounds (7)**
 
 - [ ] `bg.base`
 - [ ] `bg.panel`
 - [ ] `bg.code`
 - [ ] `bg.highlight`
 - [ ] `bg.selection`
+- [ ] `bg.elevated`
+- [ ] `bg.active`
 
 **Accents (4)**
 
@@ -416,7 +418,7 @@ Git-iris registers these as derived defaults at theme load — you can override 
 - `code.hash` (defaults to `accent.tertiary`)
 - `code.path` (defaults to `accent.secondary`)
 
-Other tokens you'll see in some themes (`bg.elevated`, `bg.active`, `chat.user`, `chat.iris`) are extras some builtins define but aren't part of opaline's standard contract.
+Other tokens you'll see in some themes (`chat.user`, `chat.iris`) are extras some builtins define but aren't part of opaline's standard contract.
 
 ## Token Evolution
 
@@ -424,7 +426,8 @@ The token contract is governed by the opaline crate version, not by git-iris its
 
 | opaline version | Contract size  | Notes                                       |
 | --------------- | -------------- | ------------------------------------------- |
-| 0.4.x           | 26 tokens      | Current version; see `opaline::names::tokens` |
+| 0.4.0 to 0.4.1  | 26 tokens      |                                             |
+| 0.4.2 and later | 28 tokens      | Adds `bg.elevated` and `bg.active`; see `opaline::names::tokens` |
 
 Check opaline's release notes when bumping versions to spot any contract changes. Existing themes keep working through gaps — the only risk is unexpected gray fallbacks when a theme doesn't define a newly added token.
 
