@@ -51,3 +51,46 @@ fn theme_wrapper_derives_iris_specific_tokens_and_styles() {
 
     theme::set_theme((*previous).clone());
 }
+
+/// Runs the real binary, because the config directory comes from the
+/// environment. Only Linux reads it from `XDG_CONFIG_HOME`.
+#[cfg(target_os = "linux")]
+#[test]
+fn user_themes_are_listed_once_and_load_by_their_listed_id() {
+    let config = tempfile::tempdir().expect("temp dir");
+    for (dir, stem, display) in [
+        ("opaline", "shared_theme", "Shared Theme"),
+        ("git-iris", "app_theme", "App Theme"),
+    ] {
+        let themes = config.path().join(dir).join("themes");
+        std::fs::create_dir_all(&themes).expect("theme dir");
+        std::fs::write(
+            themes.join(format!("{stem}.toml")),
+            format!("[meta]\nname = \"{display}\"\n"),
+        )
+        .expect("write theme");
+    }
+    let run = |args: &[&str]| {
+        let output = std::process::Command::new(env!("CARGO_BIN_EXE_git-iris"))
+            .args(args)
+            .env("XDG_CONFIG_HOME", config.path())
+            .env("NO_COLOR", "1")
+            .output()
+            .expect("run git-iris");
+        String::from_utf8_lossy(&output.stdout).into_owned()
+    };
+
+    let listing = run(&["themes"]);
+    for display in ["Shared Theme", "App Theme"] {
+        let lines: Vec<&str> = listing.lines().filter(|l| l.contains(display)).collect();
+        assert_eq!(lines.len(), 1, "{display} in:\n{listing}");
+
+        let id = lines[0].split_whitespace().next().expect("id");
+        let active = run(&["--theme", id, "themes"]);
+        let line = active
+            .lines()
+            .find(|l| l.contains(display))
+            .expect("still listed");
+        assert!(line.contains("(active)"), "{id} did not load:\n{active}");
+    }
+}
