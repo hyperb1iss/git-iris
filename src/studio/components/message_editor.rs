@@ -10,7 +10,7 @@ use ratatui::Frame;
 use ratatui::layout::Rect;
 use ratatui::style::{Modifier, Style};
 use ratatui::text::{Line, Span};
-use ratatui::widgets::{Block, Borders, Paragraph};
+use ratatui::widgets::Paragraph;
 use ratatui_textarea::TextArea;
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -253,18 +253,11 @@ pub fn render_message_editor(
 
     let full_title = format!(" {}{}{} ", title, count_indicator, mode_indicator);
 
-    let block = Block::default()
-        .title(full_title)
-        .borders(Borders::ALL)
-        .border_style(if focused {
-            if state.is_editing() {
-                Style::default().fg(theme::accent_primary())
-            } else {
-                theme::focused_border()
-            }
-        } else {
-            theme::unfocused_border()
-        });
+    let mut block = theme::panel(full_title, focused);
+    if focused && state.is_editing() {
+        let editing = Style::default().fg(theme::accent_primary());
+        block = block.border_style(editing).title_style(editing);
+    }
 
     let inner = block.inner(area);
     frame.render_widget(block, area);

@@ -54,7 +54,7 @@ octocrab = { version = "0.54.1", default-features = false, features = ["follow-r
 parking_lot = "0.12.5"
 pulldown-cmark = "0.13"
 rand = "0.10.2"
-opaline = { version = "0.4.2", features = ["ratatui", "gradients", "global-state", "builtin-themes", "discovery", "cli"] }
+opaline = { version = "0.5", features = ["ratatui", "gradients", "global-state", "builtin-themes", "discovery", "cli"] }
 ratatui = "0.30.2"
 regex = "1.13"
 reqwest = { version = "0.13.4", features = ["json"] }

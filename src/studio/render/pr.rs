@@ -5,7 +5,7 @@ use ratatui::layout::Rect;
 use ratatui::style::{Modifier, Style};
 use ratatui::text::{Line, Span};
 
-use ratatui::widgets::{Block, Borders, List, ListItem, Paragraph};
+use ratatui::widgets::{List, ListItem, Paragraph};
 #[allow(unused_imports)]
 use std::time::SystemTime;
 
@@ -45,14 +45,7 @@ pub fn render_pr_panel(state: &mut StudioState, frame: &mut Frame, area: Rect, p
                 state.modes.pr.to_ref,
                 state.modes.pr.commits.len()
             );
-            let block = Block::default()
-                .title(title)
-                .borders(Borders::ALL)
-                .border_style(if is_focused {
-                    theme::focused_border()
-                } else {
-                    theme::unfocused_border()
-                });
+            let block = theme::panel(title, is_focused);
             let inner = block.inner(area);
             frame.render_widget(block, area);
 
@@ -109,14 +102,7 @@ pub fn render_pr_panel(state: &mut StudioState, frame: &mut Frame, area: Rect, p
             );
 
             // Render PR description (center panel - main content)
-            let block = Block::default()
-                .title(title)
-                .borders(Borders::ALL)
-                .border_style(if is_focused {
-                    theme::focused_border()
-                } else {
-                    theme::unfocused_border()
-                });
+            let block = theme::panel(title, is_focused);
             let inner = block.inner(area);
             frame.render_widget(block, area);
 

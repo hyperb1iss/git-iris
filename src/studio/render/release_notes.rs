@@ -4,7 +4,7 @@ use ratatui::Frame;
 use ratatui::layout::Rect;
 use ratatui::style::{Modifier, Style};
 use ratatui::text::{Line, Span};
-use ratatui::widgets::{Block, Borders, List, ListItem, Paragraph};
+use ratatui::widgets::{List, ListItem, Paragraph};
 
 use crate::studio::components::render_diff_view;
 use crate::studio::state::{PanelId, StudioState};
@@ -47,14 +47,7 @@ pub fn render_release_notes_panel(
                 state.modes.release_notes.to_ref,
                 state.modes.release_notes.commits.len()
             );
-            let block = Block::default()
-                .title(title)
-                .borders(Borders::ALL)
-                .border_style(if is_focused {
-                    theme::focused_border()
-                } else {
-                    theme::unfocused_border()
-                });
+            let block = theme::panel(title, is_focused);
             let inner = block.inner(area);
             frame.render_widget(block, area);
 
@@ -113,14 +106,7 @@ pub fn render_release_notes_panel(
             );
 
             // Render release notes output (generated content)
-            let block = Block::default()
-                .title(title)
-                .borders(Borders::ALL)
-                .border_style(if is_focused {
-                    theme::focused_border()
-                } else {
-                    theme::unfocused_border()
-                });
+            let block = theme::panel(title, is_focused);
             let inner = block.inner(area);
             frame.render_widget(block, area);
 

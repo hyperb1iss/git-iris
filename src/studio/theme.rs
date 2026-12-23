@@ -6,6 +6,8 @@
 //! providing access to colors and styles through the theme API.
 
 use ratatui::style::{Color, Style};
+use ratatui::text::Line;
+use ratatui::widgets::{Block, Borders};
 
 use crate::theme;
 use crate::theme::names::{gradients, styles, tokens};
@@ -52,6 +54,21 @@ pub fn focused_border() -> Style {
 /// Style for unfocused panel border
 pub fn unfocused_border() -> Style {
     theme::current().style(styles::UNFOCUSED_BORDER).into()
+}
+
+/// A bordered panel. Themes may keep inactive borders very faint, so the title
+/// is styled as text instead of taking the border's color.
+pub fn panel<'a>(title: impl Into<Line<'a>>, focused: bool) -> Block<'a> {
+    let (border, title_style) = if focused {
+        (focused_border(), focused_border())
+    } else {
+        (unfocused_border(), Style::default().fg(text_muted_color()))
+    };
+    Block::default()
+        .title(title)
+        .borders(Borders::ALL)
+        .border_style(border)
+        .title_style(title_style)
 }
 
 /// Style for success messages
