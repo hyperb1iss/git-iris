@@ -5,6 +5,7 @@ use crate::instruction_presets::{
 };
 use crate::log_debug;
 use crate::providers::{Provider, ProviderConfig};
+use crate::theme::{self, ColoredExt, names::tokens};
 use crate::ui;
 use anyhow::Context;
 use anyhow::{Result, anyhow};
@@ -287,13 +288,16 @@ fn print_project_config() {
     if let Ok(project_config) = Config::load_project_config() {
         ui::print_message(&format!(
             "\n{}",
-            "Current project configuration:".bright_cyan().bold()
+            "Current project configuration:"
+                .theme_fg(theme::current().color(tokens::ACCENT_SECONDARY))
+                .bold()
         ));
         print_configuration(&project_config);
     } else {
         ui::print_message(&format!(
             "\n{}",
-            "No project configuration file found.".yellow()
+            "No project configuration file found."
+                .theme_fg(theme::current().color(tokens::WARNING))
         ));
         ui::print_message("You can create one with the project-config command.");
     }
@@ -347,7 +351,12 @@ pub fn handle_project_config_command(
         print
     );
 
-    println!("\n{}", "✨ Project Configuration".bright_magenta().bold());
+    println!(
+        "\n{}",
+        "✨ Project Configuration"
+            .theme_fg(theme::current().color(tokens::ACCENT_PRIMARY))
+            .bold()
+    );
 
     if print {
         print_project_config();
@@ -564,25 +573,43 @@ fn display_project_config_result(
         println!(
             "{}",
             "Note: API keys are never stored in project configuration files."
-                .yellow()
+                .theme_fg(theme::current().color(tokens::WARNING))
                 .italic()
         );
         println!();
-        println!("{}", "Current project configuration:".bright_cyan().bold());
+        println!(
+            "{}",
+            "Current project configuration:"
+                .theme_fg(theme::current().color(tokens::ACCENT_SECONDARY))
+                .bold()
+        );
         print_configuration(config);
     } else {
-        println!("{}", "No changes made to project configuration.".yellow());
+        println!(
+            "{}",
+            "No changes made to project configuration."
+                .theme_fg(theme::current().color(tokens::WARNING))
+        );
         println!();
 
         if let Ok(project_config) = Config::load_project_config() {
-            println!("{}", "Current project configuration:".bright_cyan().bold());
+            println!(
+                "{}",
+                "Current project configuration:"
+                    .theme_fg(theme::current().color(tokens::ACCENT_SECONDARY))
+                    .bold()
+            );
             print_configuration(&project_config);
         } else {
-            println!("{}", "No project configuration exists yet.".bright_yellow());
+            println!(
+                "{}",
+                "No project configuration exists yet."
+                    .theme_fg(theme::current().color(tokens::WARNING))
+            );
             println!(
                 "{}",
                 "Use this command with options like --model or --provider to create one."
-                    .bright_white()
+                    .theme_fg(theme::current().color(tokens::TEXT_PRIMARY))
             );
         }
     }
@@ -908,28 +935,45 @@ pub fn handle_list_presets_command() -> Result<()> {
 
     println!(
         "{}",
-        "\nGit-Iris Instruction Presets\n".bright_magenta().bold()
+        "\nGit-Iris Instruction Presets\n"
+            .theme_fg(theme::current().color(tokens::ACCENT_PRIMARY))
+            .bold()
     );
 
     println!(
         "{}",
         "General Presets (usable for both commit and review):"
-            .bright_cyan()
+            .theme_fg(theme::current().color(tokens::ACCENT_SECONDARY))
             .bold()
     );
     println!("{both_presets}\n");
 
     if !commit_only_presets.is_empty() {
-        println!("{}", "Commit-specific Presets:".bright_green().bold());
+        println!(
+            "{}",
+            "Commit-specific Presets:"
+                .theme_fg(theme::current().color(tokens::SUCCESS))
+                .bold()
+        );
         println!("{commit_only_presets}\n");
     }
 
     if !review_only_presets.is_empty() {
-        println!("{}", "Review-specific Presets:".bright_blue().bold());
+        println!(
+            "{}",
+            "Review-specific Presets:"
+                .theme_fg(theme::current().color(tokens::INFO))
+                .bold()
+        );
         println!("{review_only_presets}\n");
     }
 
-    println!("{}", "Usage:".bright_yellow().bold());
+    println!(
+        "{}",
+        "Usage:"
+            .theme_fg(theme::current().color(tokens::WARNING))
+            .bold()
+    );
     println!("  git-iris gen --preset <preset-key>");
     println!("  git-iris review --preset <preset-key>");
     println!("\nPreset types: [B] = Both commands, [C] = Commit only, [R] = Review only");

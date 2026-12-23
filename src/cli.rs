@@ -2,8 +2,7 @@ use crate::commands;
 use crate::common::CommonParams;
 use crate::log_debug;
 use crate::providers::Provider;
-use crate::theme;
-use crate::theme::names::tokens;
+use crate::theme::{self, ColoredExt, names::tokens};
 use crate::ui;
 use clap::builder::{Styles, styling::AnsiColor};
 use clap::{CommandFactory, Parser, Subcommand, ValueEnum, crate_version};
@@ -1073,7 +1072,7 @@ async fn handle_changelog(
                 update_spinner.finish_and_clear();
                 ui::print_success(&format!(
                     "✨ Changelog successfully updated at {}",
-                    changelog_path.bright_green()
+                    changelog_path.theme_fg(theme::current().color(tokens::ACCENT_SECONDARY))
                 ));
             }
             Err(e) => {
@@ -1165,7 +1164,7 @@ async fn handle_release_notes(
                 update_spinner.finish_and_clear();
                 ui::print_success(&format!(
                     "✨ Release notes successfully updated at {}",
-                    release_notes_path.bright_green()
+                    release_notes_path.theme_fg(theme::current().color(tokens::ACCENT_SECONDARY))
                 ));
             }
             Err(e) => {

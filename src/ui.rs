@@ -5,6 +5,7 @@
 
 use colored::Colorize;
 use indicatif::{ProgressBar, ProgressStyle};
+use opaline::TerminalColor;
 use parking_lot::Mutex;
 use std::fmt::Write;
 use std::time::Duration;
@@ -107,6 +108,16 @@ pub fn is_quiet_mode() -> bool {
     *QUIET_MODE.lock()
 }
 
+/// The secondary accent as an `indicatif` template style, ending in a dot.
+fn spinner_color() -> String {
+    let accent = theme::current().color(tokens::ACCENT_SECONDARY);
+    match accent.at_depth(opaline::color_depth()) {
+        TerminalColor::Rgb(r, g, b) => format!("#{r:02x}{g:02x}{b:02x}."),
+        TerminalColor::Indexed(index) | TerminalColor::Ansi(index) => format!("{index}."),
+        TerminalColor::Default => String::new(),
+    }
+}
+
 /// Create a spinner configured for either generic CLI work or live Iris agent status updates.
 ///
 /// # Panics
@@ -126,7 +137,7 @@ pub fn create_spinner(message: &str) -> ProgressBar {
         pb.set_style(
             ProgressStyle::default_spinner()
                 .tick_chars("⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏")
-                .template("{spinner:.bright_cyan.bold} {msg}")
+                .template(&format!("{{spinner:.{}bold}} {{msg}}", spinner_color()))
                 .expect("Could not set spinner style"),
         );
 
