@@ -3,7 +3,7 @@ use std::sync::Arc;
 
 use opaline::{self as core, OpalineError, OpalineStyle, Theme};
 
-pub use core::{ThemeInfo, ThemeVariant, gradient_string, names};
+pub use core::{ColoredExt, ThemeInfo, ThemeVariant, gradient_string, names};
 
 const APP_NAME: &str = "git-iris";
 

@@ -337,17 +337,17 @@ Git-Iris follows the **SilkCircuit Neon** color palette for a cohesive, electric
 
 ### Implementation
 
+Take every color from the active theme, never from a hex value or a named ANSI color, so `--theme` recolors all output. The palette above is the default theme.
+
 ```rust
-use colored::Colorize;
+use crate::theme::{self, ColoredExt};
 
-// Success message
-println!("{}", "✨ Commit created".truecolor(80, 250, 123));
-
-// Error message
-println!("{}", "Error: No staged changes".truecolor(255, 99, 99));
+// Success and error messages
+ui::print_success("✨ Commit created");
+ui::print_error("Error: No staged changes");
 
 // Commit hash
-println!("Commit: {}", hash.truecolor(255, 106, 193));
+println!("Commit: {}", hash.theme_fg(theme::current().color("code.hash")));
 ```
 
 ### Typography
